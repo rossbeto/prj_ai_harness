@@ -7,11 +7,85 @@ authors = [
     { name = "rola" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "anthropic>=2.17.0",
+    "jinja2>=3.1.6",
+    "mcp>=2.3.0",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+]
 
 [project.scripts]
-agentic-harness = "agentic_harness:main"
+harness = "agentic_harness.cli.main:main"
 
 [build-system]
-requires = ["uv_build>=0.13.13,<0.14.0"]
-build-backend = "uv_build"
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentic_harness"]
+
+
+# ---------------------------------------------------------------- tooling
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests", "scripts"]
+# The sample team repo is full of deliberate violations: it is test data, not our code.
+extend-exclude = ["examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF", "N", "PTH"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S607"]  # asserts; subprocess calls of our own tools
+"scripts/**" = ["S603", "S607"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+mypy_path = "src"
+packages = ["agentic_harness"]
+
+[[tool.mypy.overrides]]
+module = ["importlinter.*", "grimp.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+source = ["agentic_harness"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 10
+show_missing = true
+skip_empty = true
+
+# ------------------------------------ linter
+[tool.importlinter]
+root_package = "agentic_harness"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "domain-pure"
+name = "Domain is pure (stdlib and other domain modules only)"
+type = "forbidden"
+source_modules = ["agentic_harness.*.domain"]
+forbidden_modules = [
+  "yaml", "pydantic", "jinja2", "anthropic", "mcp",
+  "agentic_harness.*.services", "agentic_harness.*.adapters", "agentic_harness.wiring",
+]
+
+[[tool.importlinter.contracts]]
+id = "services-no-infra"
+name = "Services do no I/O: no SDKs, parsers, templates or adapters"
+type = "forbidden"
+source_modules = ["agentic_harness.*.services"]
+forbidden_modules = [
+  "yaml", "pydantic", "jinja2", "anthropic", "mcp",
+  "agentic_harness.*.adapters", "agentic_harness.llm.anthropic_adapter", "agentic_harness.wiring",
+]
