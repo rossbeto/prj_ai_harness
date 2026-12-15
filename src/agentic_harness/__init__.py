@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from agentic-harness!")
+"""Guidelines, guardrails for coding agents."""
+
+__version__ = "0.1.0"
