@@ -1,0 +1,18 @@
+{# Shared by every target: the guidelines, grouped by category. `must` rules in full, `should` rules as one-liners. #}
+{% for category in categories %}
+
+## {{ category.title }}
+
+{% for rule in category.must %}
+- **{{ rule.id }} (must) {{ rule.title }}.** {{ rule.text }}
+{% endfor %}
+{% for rule in category.should %}
+- **{{ rule.id }} (should) {{ rule.title }}.** {{ rule.text }}
+{% endfor %}
+{% endfor %}
+
+## Where the rules come from
+
+These rules are generated from the company pack **{{ pack.label }}**. Each rule has a rationale
+and an id; cite the id when a rule affects your work (for example "per PY-002"). To change a rule,
+propose it to the platform team: edits here are overwritten by `harness apply`.
