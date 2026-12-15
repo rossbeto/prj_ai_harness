@@ -1,0 +1,12 @@
+# Approved libraries per language (SEC-004, AGT-005).
+python:
+  - {name: pytest, purpose: tests, instead_of: [unittest, nose]}
+  - {name: httpx, purpose: HTTP client, instead_of: [requests, urllib3]}
+  - {name: pydantic, purpose: validation of external input and settings, instead_of: [marshmallow]}
+  - {name: structlog, purpose: structured logging on top of logging, instead_of: [loguru]}
+  - {name: ruff, purpose: lint and format, instead_of: [flake8, black, isort]}
+  - {name: mypy, purpose: type checking, instead_of: []}
+  - {name: uv, purpose: environments and lock files, instead_of: [pip-tools, poetry]}
+csharp:
+  - {name: xunit, purpose: tests, instead_of: [nunit, mstest]}
+  - {name: Serilog, purpose: structured logging, instead_of: [log4net]}

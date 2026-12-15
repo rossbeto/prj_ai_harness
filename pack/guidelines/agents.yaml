@@ -1,0 +1,42 @@
+id: agents
+prefix: AGT
+title: Working as a coding agent
+rules:
+  - id: AGT-001
+    title: Never push or rewrite shared history
+    level: must
+    text: >-
+      Commit locally when asked, but never run `git push`, force-push, or reset a shared branch.
+      A human reviews and pushes.
+    rationale: Pushing publishes code and triggers pipelines; history rewrites destroy colleagues' work.
+
+  - id: AGT-002
+    title: Ask before destructive actions
+    level: must
+    text: >-
+      Ask the developer before deleting files outside the task, running `rm -rf`, dropping data or
+      changing infrastructure.
+    rationale: Agents act fast; a confirmation step is cheap compared with lost work.
+
+  - id: AGT-003
+    title: Verify before you say it is done
+    level: must
+    text: >-
+      Run the tests and linters the repo uses before reporting a task as finished, and report
+      failures as they are.
+    rationale: An unverified "done" moves the cost of finding the bug to the reviewer.
+
+  - id: AGT-004
+    title: Plan large changes first
+    level: should
+    text: >-
+      For changes touching more than a few files, write a short plan (in the chat or a file) and
+      get agreement before editing.
+    rationale: Plans catch misunderstandings before they become large diffs.
+
+  - id: AGT-005
+    title: No new dependencies without approval
+    level: must
+    text: >-
+      Use the approved libraries; ask before adding any new dependency.
+    rationale: Every dependency is supply-chain risk and maintenance cost.

@@ -1,0 +1,14 @@
+# The company agentic pack: the content the platform team owns and versions.
+name: acme-agentic-pack
+version: 0.1.0
+description: Coding guidelines, guardrails and skills for coding agents at ACME.
+
+# Guideline files, in the order they appear in generated context files.
+categories: [agents, general, python, security]
+
+context:
+  # Claude Code suggests < 200 lines per CLAUDE.md).
+  max_lines: 200
+
+# Agent tools to generate context files for.
+targets: [agents-md, claude-md, copilot-instructions]
