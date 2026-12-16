@@ -1,0 +1,69 @@
+id: python
+prefix: PY
+title: Python
+rules:
+  - id: PY-001
+    title: Use logging, not print, outside entry points
+    level: must
+    applies_to: ["**/*.py"]
+    exclude: ["**/cli.py", "**/__main__.py", "scripts/**", "tests/**"]
+    text: >-
+      Use `logging.getLogger(__name__)` in library and service code. `print` is allowed only in
+      command-line entry points.
+    rationale: Logs need levels, structure and routing; print output is lost or mixed with data.
+    check:
+      kind: regex
+      pattern: '^\s*print\('
+
+  - id: PY-002
+    title: Never use a bare except
+    level: must
+    applies_to: ["**/*.py"]
+    text: >-
+      Catch the specific exceptions you can handle (`except FileNotFoundError:`); let the rest
+      propagate.
+    rationale: A bare except also swallows bugs, KeyboardInterrupt and SystemExit.
+    check:
+      kind: regex
+      pattern: '^\s*except\s*:'
+
+  - id: PY-003
+    title: Type hints on public functions
+    level: must
+    applies_to: ["**/*.py"]
+    exclude: ["tests/**"]
+    text: >-
+      Public functions and methods have parameter and return type hints; the code passes mypy.
+    rationale: Types are checked documentation and catch errors before runtime.
+
+  - id: PY-004
+    title: Tests use pytest, fakes over mocks
+    level: should
+    applies_to: ["tests/**/*.py"]
+    text: >-
+      Write pytest tests in `tests/`, one behaviour per test (arrange, act, assert); prefer small
+      fakes behind interfaces to patching.
+    rationale: Fakes keep tests readable and survive refactoring; heavy patching couples tests to
+      implementation details.
+
+  - id: PY-005
+    title: No mutable default arguments
+    level: must
+    applies_to: ["**/*.py"]
+    text: >-
+      Use `None` as the default and create the list or dict inside the function.
+    rationale: A mutable default is shared between calls.
+    check:
+      kind: regex
+      pattern: 'def \w+\(.*=\s*(\[\]|\{\}|set\(\))'
+
+  - id: PY-006
+    title: Prefer pathlib
+    level: should
+    applies_to: ["**/*.py"]
+    text: >-
+      Use `pathlib.Path` instead of `os.path` functions.
+    rationale: One consistent, object-based path API.
+    check:
+      kind: regex
+      pattern: '\bos\.path\.'

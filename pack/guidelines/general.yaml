@@ -1,0 +1,32 @@
+id: general
+prefix: GEN
+title: General engineering
+rules:
+  - id: GEN-001
+    title: New behaviour comes with tests
+    level: must
+    text: >-
+      Every change that adds or changes behaviour adds or updates automated tests in the same
+      change.
+    rationale: Tests are the only lasting proof that the behaviour is intended.
+
+  - id: GEN-002
+    title: Small, focused changes
+    level: should
+    text: >-
+      One concern per change; split refactors from behaviour changes.
+    rationale: Small diffs are reviewed better and reverted more safely.
+
+  - id: GEN-003
+    title: Commit messages explain why
+    level: must
+    text: >-
+      Use Conventional Commits (`feat:`, `fix:`, `docs:` …) and say why the change is needed.
+    rationale: The diff shows what changed; only the message can say why.
+
+  - id: GEN-004
+    title: Keep docs next to the change
+    level: should
+    text: >-
+      Update the README or write an ADR in `docs/adr/` when behaviour or architecture changes.
+    rationale: Docs that lag behind the code are worse than none.
