@@ -14,3 +14,7 @@ class HarnessError(Exception):
 
 class ConfigError(HarnessError):
     """Invalid runtime configuration (HARNESS_* environment variables)."""
+
+
+class WorkspaceError(HarnessError):
+    """A path is invalid or outside the repository, or a file can't be read or written."""
