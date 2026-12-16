@@ -1,7 +1,7 @@
 """`harness` entry point.
 
 Sub-commands are registered by module path and imported only when chosen, so `harness hook …`
-never pays for importing the SDKs used by `harness eval` (D-04).
+never pays for importing the SDKs used by `harness eval`.
 
 A command module provides:
     SUMMARY: str
@@ -19,7 +19,11 @@ from agentic_harness import __version__
 from agentic_harness.core.errors import EXIT_OK, EXIT_USAGE, HarnessError
 
 # name -> module path. Each phase adds its commands here.
-COMMANDS: dict[str, str] = {}
+COMMANDS: dict[str, str] = {
+    "apply": "agentic_harness.cli.cmd_apply",
+    "check": "agentic_harness.cli.cmd_check",
+    "pack": "agentic_harness.cli.cmd_pack",
+}
 
 
 class CommandModule(Protocol):
